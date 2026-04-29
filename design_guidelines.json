@@ -1,0 +1,112 @@
+{
+  "theme": "dark_light_hybrid",
+  "archetype": "Swiss & High-Contrast (Editorial Variant)",
+  "color_scheme": {
+    "light": {
+      "background": "bg-stone-50",
+      "surface": "bg-white",
+      "text_primary": "text-stone-900",
+      "text_secondary": "text-stone-500",
+      "border": "border-stone-200",
+      "primary": "bg-indigo-600",
+      "primary_text": "text-white",
+      "primary_hover": "hover:bg-indigo-700",
+      "accent_clap": "text-emerald-600 hover:text-emerald-700",
+      "error": "text-rose-600"
+    },
+    "dark": {
+      "background": "bg-zinc-950",
+      "surface": "bg-zinc-900",
+      "text_primary": "text-zinc-50",
+      "text_secondary": "text-zinc-400",
+      "border": "border-zinc-800",
+      "primary": "bg-indigo-500",
+      "primary_text": "text-white",
+      "primary_hover": "hover:bg-indigo-400",
+      "accent_clap": "text-emerald-400 hover:text-emerald-300",
+      "error": "text-rose-400"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Playfair Display, serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-5xl sm:text-6xl tracking-tight leading-none font-black",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-normal leading-snug font-semibold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-wide"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous spacing. Editorial minimalism. Focus on typography.",
+    "container_max_widths": {
+      "reading_column": "max-w-3xl mx-auto",
+      "dashboard_feed": "max-w-5xl mx-auto",
+      "marketing_hero": "max-w-7xl mx-auto"
+    },
+    "grids": {
+      "featured_posts": "grid grid-cols-1 md:grid-cols-12 gap-8",
+      "post_feed": "flex flex-col gap-12"
+    }
+  },
+  "surface_strategies": {
+    "header": "Glassmorphism: backdrop-blur-xl bg-stone-50/80 dark:bg-zinc-950/80 border-b border-stone-200/50 dark:border-zinc-800/50 z-50 sticky top-0",
+    "cards": "Flat solid surfaces. 1px border. No shadows default. Hover: -translate-y-1 shadow-lg transition-transform duration-300",
+    "inputs": "Shadcn defaults but with slightly larger padding (h-12) and subtle focus ring focus:ring-2 focus:ring-indigo-500"
+  },
+  "interactive_and_motion": {
+    "hover_states": "All links and buttons must have distinct hover states. Colors lighten in dark mode, darken in light mode.",
+    "transitions": "transition-all duration-300 ease-in-out",
+    "page_load": "Framer motion staggered fade-up for post feeds (y: 20, opacity: 0 -> y: 0, opacity: 1)"
+  },
+  "components": {
+    "buttons": "Rounded-md (radius-0.375rem). Primary CTA uses indigo. Secondary uses surface color with border.",
+    "tags_categories": "Uppercase, tracking-[0.2em], text-xs, rounded-full px-3 py-1 bg-stone-100 dark:bg-zinc-800",
+    "clap_button": "Interactive, scales up on click. Uses emerald accent.",
+    "user_avatar": "Rounded-full, object-cover. If no image, use UI Avatars or colored initials."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5 for a refined, editorial look."
+  },
+  "media": {
+    "hero_image": {
+      "url": "https://images.pexels.com/photos/12662878/pexels-photo-12662878.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "A sleek laptop resting on a black table. Minimalist, contemporary, tech-friendly.",
+      "usage": "Hero section background or featured placeholder for the main publication page."
+    },
+    "post_thumbnails": [
+      {
+        "url": "https://images.unsplash.com/photo-1747727547295-8619e5c5f4c6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwd29ya3NwYWNlJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc3NDc5NDIxMXww&ixlib=rb-4.1.0&q=85",
+        "description": "Modern building facade"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36175676/pexels-photo-36175676.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Contemporary office space"
+      },
+      {
+        "url": "https://images.pexels.com/photos/18467471/pexels-photo-18467471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Creative collage torn newspaper"
+      }
+    ],
+    "default_author_avatar": {
+      "url": "https://ui-avatars.com/api/?name=Blogify+User&background=4f46e5&color=fff&size=256",
+      "description": "Fallback generated avatar"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text over images uses dark gradients (bg-black/50) or text-shadow.",
+    "testing": "All interactive elements MUST include data-testid. Examples: data-testid='login-button', data-testid='clap-post-button'."
+  },
+  "instructions_to_main_agent": [
+    "Strictly implement dark/light mode toggle in the navbar.",
+    "Use Shadcn components for forms, tabs, dropdowns, but heavily customize them to look editorial (remove the generic Vercel look).",
+    "The reading view must be centered with max-w-3xl, large font size (text-lg or text-xl), and generous line-height (leading-relaxed).",
+    "Use standard pure HTML/Tailwind for the marketing homepage layout instead of relying purely on Shadcn cards. Let it breathe.",
+    "Ensure 'data-testid' attributes are attached to every form input, CTA, and interactive icon."
+  ]
+}
