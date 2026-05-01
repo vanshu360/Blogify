@@ -33,7 +33,6 @@ function Navbar() {
       <div className="navbar-inner container">
         {/* Logo */}
         <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
-          <span className="logo-icon">✦</span>
           <span className="logo-text">Blogify</span>
         </Link>
 
@@ -70,14 +69,14 @@ function Navbar() {
                 className={`nav-link ${isActive('/create') ? 'active' : ''}`}
                 onClick={() => setMenuOpen(false)}
               >
-                ✍️ Write
+                Write
               </Link>
               <Link
                 to="/dashboard"
                 className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}
                 onClick={() => setMenuOpen(false)}
               >
-                📊 Dashboard
+                Dashboard
               </Link>
               <div className="nav-user">
                 <Link to="/dashboard" className="avatar avatar-sm" onClick={() => setMenuOpen(false)}>

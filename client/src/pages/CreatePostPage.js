@@ -46,7 +46,7 @@ function CreatePostPage() {
     setImagePreview('');
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e, postStatus = 'published') => {
     e.preventDefault();
     if (!title.trim() || !content.trim()) {
       return setError('Title and content are required');
@@ -59,11 +59,16 @@ function CreatePostPage() {
     formData.append('title', title.trim());
     formData.append('content', content.trim());
     formData.append('category', category);
+    formData.append('status', postStatus);
     if (image) formData.append('image', image);
 
     try {
       const { data } = await postAPI.createPost(formData);
-      navigate(`/post/${data._id}`);
+      if (postStatus === 'draft') {
+        navigate('/dashboard');
+      } else {
+        navigate(`/post/${data._id}`);
+      }
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create post');
     } finally {
@@ -166,6 +171,15 @@ function CreatePostPage() {
               onClick={() => navigate(-1)}
             >
               Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={(e) => handleSubmit(e, 'draft')}
+              disabled={loading}
+              id="save-draft-btn"
+            >
+              📄 Save as Draft
             </button>
             <button
               type="submit"

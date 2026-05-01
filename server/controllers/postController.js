@@ -8,17 +8,22 @@ const path = require('path');
 // @access  Public
 const getPosts = async (req, res) => {
   try {
-    const { search } = req.query;
+    const { search, status } = req.query;
     let query = {};
 
+    // Only show published posts on the public feed (no status param)
+    if (!status) {
+      query.status = { $ne: 'draft' };
+    } else if (status === 'draft' || status === 'published') {
+      query.status = status;
+    }
+
     if (search) {
-      query = {
-        $or: [
-          { title: { $regex: search, $options: 'i' } },
-          { content: { $regex: search, $options: 'i' } },
-          { category: { $regex: search, $options: 'i' } },
-        ],
-      };
+      query.$or = [
+        { title: { $regex: search, $options: 'i' } },
+        { content: { $regex: search, $options: 'i' } },
+        { category: { $regex: search, $options: 'i' } },
+      ];
     }
 
     const posts = await Post.find(query)
@@ -70,10 +75,13 @@ const createPost = async (req, res) => {
       return res.status(400).json({ message: 'Title and content are required' });
     }
 
+    const { status } = req.body;
+
     const postData = {
       title,
       content,
       category: category || 'General',
+      status: status === 'draft' ? 'draft' : 'published',
       author: req.user._id,
     };
 
@@ -113,10 +121,11 @@ const updatePost = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to update this post' });
     }
 
-    const { title, content, category } = req.body;
+    const { title, content, category, status } = req.body;
     if (title) post.title = title;
     if (content) post.content = content;
     if (category) post.category = category;
+    if (status === 'draft' || status === 'published') post.status = status;
 
     if (req.file) {
       // Delete old image if it exists

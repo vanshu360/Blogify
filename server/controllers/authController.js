@@ -133,4 +133,67 @@ const getUserPosts = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getMe, updateProfile, getUserPosts };
+// @desc    Get dashboard stats for current user
+// @route   GET /api/auth/stats
+// @access  Private
+const getStats = async (req, res) => {
+  try {
+    const Post = require('../models/Post');
+    const Comment = require('../models/Comment');
+    
+    const posts = await Post.find({ author: req.user._id });
+    const totalPosts = posts.filter(p => p.status !== 'draft').length;
+    const totalDrafts = posts.filter(p => p.status === 'draft').length;
+    const totalLikes = posts.reduce((sum, p) => sum + (p.likes?.length || 0), 0);
+    const totalComments = await Comment.countDocuments({ 
+      post: { $in: posts.map(p => p._id) } 
+    });
+
+    res.json({
+      totalPosts,
+      totalDrafts,
+      totalLikes,
+      totalComments,
+      memberSince: req.user.createdAt,
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+// @desc    Delete user account
+// @route   DELETE /api/auth/account
+// @access  Private
+const deleteAccount = async (req, res) => {
+  try {
+    const Post = require('../models/Post');
+    const Comment = require('../models/Comment');
+    const fs = require('fs');
+    const path = require('path');
+
+    // Delete all user's posts and their images
+    const userPosts = await Post.find({ author: req.user._id });
+    for (const post of userPosts) {
+      if (post.image) {
+        const imgPath = path.join(__dirname, '..', post.image);
+        if (fs.existsSync(imgPath)) {
+          fs.unlinkSync(imgPath);
+        }
+      }
+      await Comment.deleteMany({ post: post._id });
+    }
+    await Post.deleteMany({ author: req.user._id });
+
+    // Delete user's comments on other posts
+    await Comment.deleteMany({ author: req.user._id });
+
+    // Delete the user
+    await User.findByIdAndDelete(req.user._id);
+
+    res.json({ message: 'Account deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = { register, login, getMe, updateProfile, getUserPosts, getStats, deleteAccount };

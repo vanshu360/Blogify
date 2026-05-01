@@ -32,6 +32,10 @@
   padding: var(--space-2xl);
 }
 
+.post-form .form-group {
+  margin-bottom: var(--space-xl);
+}
+
 .char-count {
   display: block;
   text-align: right;

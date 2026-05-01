@@ -120,13 +120,13 @@ export default function LandingPage() {
           </motion.h1>
 
           <motion.p className="hero-sub" variants={fadeUp} custom={2}>
-            Join 10,000+ creators publishing stories that matter.
-            No paywalls. No algorithms. Full ownership of your voice.
+            Join a growing community of creators publishing stories that matter.
+            No paywalls. No algorithms. No limits. Your voice, your platform, your rules.
           </motion.p>
 
           <motion.div className="hero-cta-group" variants={fadeUp} custom={3}>
             <button className="hero-cta-primary" onClick={() => goRegister()}>
-              Start Writing — It's Free
+              Launch Your Blog Now — It's Free
               <span>→</span>
             </button>
             <a href="#features" className="hero-cta-secondary">
@@ -137,17 +137,17 @@ export default function LandingPage() {
 
           <motion.div className="hero-stats" variants={fadeUp} custom={4}>
             <div className="hero-stat">
-              <span className="hero-stat-number">2M+</span>
+              <span className="hero-stat-number">52+</span>
               <span className="hero-stat-label">Posts Published</span>
             </div>
             <div className="hero-stat-divider" />
             <div className="hero-stat">
-              <span className="hero-stat-number">10K+</span>
+              <span className="hero-stat-number">100+</span>
               <span className="hero-stat-label">Active Creators</span>
             </div>
             <div className="hero-stat-divider" />
             <div className="hero-stat">
-              <span className="hero-stat-number">150+</span>
+              <span className="hero-stat-number">25+</span>
               <span className="hero-stat-label">Countries</span>
             </div>
           </motion.div>
@@ -252,10 +252,10 @@ export default function LandingPage() {
       <AnimatedSection className="landing-cta" id="signup">
         <div className="landing-cta-bg" />
         <motion.div className="landing-cta-content" variants={fadeUp}>
-          <h2>Ready to start writing?</h2>
+          <h2>Your Voice Matters — Start Today</h2>
           <p>
-            Join thousands of creators who chose freedom over algorithms.
-            Your first article is 60 seconds away.
+            Join a growing wave of creators who chose freedom over algorithms.
+            Your first article is just 60 seconds away. No excuses — just write.
           </p>
           <form
             className="cta-email-form"
@@ -270,7 +270,7 @@ export default function LandingPage() {
               id="cta-email"
             />
             <button type="submit" className="cta-submit-btn">
-              Get Started →
+              Claim Your Free Blog →
             </button>
           </form>
           <p className="cta-trust">

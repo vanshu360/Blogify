@@ -51,6 +51,8 @@ export const authAPI = {
   getMe: () => api.get('/auth/me'),
   updateProfile: (data) => api.put('/auth/profile', data),
   getMyPosts: () => api.get('/auth/my-posts'),
+  getStats: () => api.get('/auth/stats'),
+  deleteAccount: () => api.delete('/auth/account'),
 };
 
 // Post APIs

@@ -102,7 +102,7 @@ Start the server:
 ```bash
 npm run dev     # Development (auto-restart)
 npm start       # Production
-```
+```npm
 
 ### 3. Set Up the Client
 
@@ -152,13 +152,13 @@ The app opens at `http://localhost:3000` and proxies API calls to `http://localh
 
 | Token | Value |
 |-------|-------|
-| Background | `#0a0a0f` (deep navy) |
-| Surface | `rgba(22, 22, 42, 0.7)` (glassmorphism) |
-| Primary | `#7c3aed` → `#06b6d4` (gradient) |
-| Accent | `#f43f5e` (rose), `#f97316` (orange) |
+| Background | `#111111` (dark charcoal) / `#FCFBF8` (warm ivory) |
+| Surface | `#1C1C1C` / `#FFFFFF` with glassmorphism `rgba(28,28,28,0.85)` |
+| Primary | `#6366F1` (Indigo) → `#8B5CF6` (Violet) gradient |
+| Accent | `#FB7185` (rose), `#FBBF24` (orange), `#34D399` (emerald) |
 | Fonts | Inter (body), Outfit (headings) |
 | Spacing | 8px grid (4/8/16/24/32/48/64/96) |
-| Radius | 6/10/16/24/9999px |
+| Radius | 8/12/18/26/9999px |
 | Animations | fadeInUp, shimmer, float, likePopAnimation |
 
 ---

@@ -21,6 +21,11 @@ const postSchema = new mongoose.Schema(
       default: 'General',
       trim: true,
     },
+    status: {
+      type: String,
+      enum: ['published', 'draft'],
+      default: 'published',
+    },
     author: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

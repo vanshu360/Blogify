@@ -12,53 +12,60 @@
   box-sizing: border-box;
 }
 
-/* ---------- CSS Custom Properties (Dark — "Serene Night") ---------- */
 :root {
-  /* Backgrounds — warm charcoal-slate, never pure black */
-  --bg-primary: #141520;
-  --bg-secondary: #1a1b2e;
-  --bg-tertiary: #222338;
-  --surface: #1e1f33;
-  --surface-hover: #272842;
-  --surface-elevated: #2d2e4a;
+  /* Dark Theme corresponding to Blogify Reference */
+  --bg-main: #111111; /* Very dark charcoal/black */
+  --bg-surface: #1C1C1C; /* Dark gray for cards */
+  --bg-elevated: #262626;
 
-  /* Brand — soft indigo & warm teal, easy on eyes */
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --secondary: #2dd4bf;
-  --accent-rose: #fb7185;
-  --accent-orange: #fdba74;
-  --success: #34d399;
-  --warning: #fbbf24;
+  --primary: #6366F1; /* Soothing Indigo */
+  --primary-hover: #4F46E5;
 
-  /* Text — warm off-white, reduced contrast for comfort */
-  --text-primary: #e2e4ed;
-  --text-secondary: #9395a5;
-  --text-muted: #6c6e80;
-  --text-inverse: #141520;
+  --text-primary: #F9FAFB; /* Off-white for headings */
+  --text-secondary: #9CA3AF; /* Light gray for body text */
+  --text-muted: #6B7280;
 
-  /* Borders — subtle warm glow */
-  --border: rgba(255, 255, 255, 0.07);
-  --border-hover: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(99, 102, 241, 0.5);
+  /* Background Mappings */
+  --bg-primary: var(--bg-main);
+  --bg-secondary: #0A0A0A;
+  --bg-tertiary: var(--bg-surface);
+  --surface: var(--bg-surface);
+  --surface-hover: var(--bg-elevated);
+  --surface-elevated: var(--bg-elevated);
 
-  /* Gradients — gentle flowing tones */
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #2dd4bf 100%);
-  --gradient-hero: linear-gradient(135deg, #818cf8 0%, #c084fc 40%, #fb7185 100%);
-  --gradient-bg: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.08), transparent 60%);
-  --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(45, 212, 191, 0.04));
+  /* Brand Mappings */
+  --primary-light: #818CF8;
+  --primary-dark: var(--primary-hover);
+  --secondary: #A78BFA; /* Soft Violet */
+  --accent-rose: #FB7185; 
+  --accent-orange: #FBBF24;
+  --success: #34D399;
+  --warning: #FBBF24;
 
-  /* Shadows — soft, warm depth */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.12);
-  --shadow-glow-hover: 0 0 40px rgba(99, 102, 241, 0.22);
+  /* Text Mappings */
+  --text-inverse: #FFFFFF;
 
-  /* Glass — warm translucent */
-  --glass-bg: rgba(26, 27, 46, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.07);
+  /* Borders — soft glow */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(99, 102, 241, 0.4);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --gradient-hero: linear-gradient(90deg, #6366F1 0%, #A78BFA 50%, #F472B6 100%);
+  --gradient-bg: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08), transparent 60%);
+  --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.03));
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.15);
+  --shadow-glow-hover: 0 0 40px rgba(99, 102, 241, 0.25);
+
+  /* Glass — transparent dark */
+  --glass-bg: rgba(28, 28, 28, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.05);
 
   /* Spacing */
   --space-xs: 4px;
@@ -92,41 +99,60 @@
   --navbar-height: 72px;
 }
 
-/* ---------- Light Theme ("Warm Ivory") ---------- */
 [data-theme="light"] {
-  /* Backgrounds — warm cream/ivory, never pure white */
-  --bg-primary: #faf9f7;
-  --bg-secondary: #f3f1ee;
-  --bg-tertiary: #e8e5e0;
-  --surface: #ffffff;
-  --surface-hover: #f5f3f0;
-  --surface-elevated: #ffffff;
+  /* Exact Colors from Blogify Reference Image */
+  --bg-main: #FCFBF8; /* Warm ivory background */
+  --bg-surface: #FFFFFF; /* Pure white for cards */
+  --bg-elevated: #F9F7F4;
 
-  /* Text — warm charcoal, never pure black */
-  --text-primary: #2d2b34;
-  --text-secondary: #5f5c68;
-  --text-muted: #9895a2;
-  --text-inverse: #faf9f7;
+  --primary: #6366F1; /* Soothing Indigo */
+  --primary-hover: #4F46E5;
 
-  /* Borders */
-  --border: rgba(45, 43, 52, 0.08);
-  --border-hover: rgba(45, 43, 52, 0.14);
+  --text-primary: #1A1A1A; /* Deep charcoal for headings */
+  --text-secondary: #5A5A5A; /* Gray for body text */
+  --text-muted: #8E8E8E;
+
+  /* Background Mappings */
+  --bg-primary: var(--bg-main);
+  --bg-secondary: #F4F1EA;
+  --bg-tertiary: var(--bg-surface);
+  --surface: var(--bg-surface);
+  --surface-hover: var(--bg-elevated);
+  --surface-elevated: var(--bg-elevated);
+
+  /* Brand Mappings */
+  --primary-light: #818CF8;
+  --primary-dark: var(--primary-hover);
+  --secondary: #A78BFA; /* Soft Violet */
+  --accent-rose: #FB7185; 
+  --accent-orange: #FBBF24;
+  --success: #34D399;
+  --warning: #FBBF24;
+
+  /* Text Mappings */
+  --text-inverse: #FFFFFF; /* White text on indigo buttons */
+
+  /* Borders — soft, barely visible */
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
   --border-focus: rgba(99, 102, 241, 0.4);
 
   /* Gradients */
-  --gradient-bg: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.05), transparent 50%);
-  --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(45, 212, 191, 0.02));
+  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --gradient-hero: linear-gradient(90deg, #6366F1 0%, #A78BFA 50%, #F472B6 100%);
+  --gradient-bg: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.05), transparent 60%);
+  --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(139, 92, 246, 0.02));
 
-  /* Shadows — warm, gentle */
-  --shadow-sm: 0 1px 4px rgba(45, 43, 52, 0.06);
-  --shadow-md: 0 4px 16px rgba(45, 43, 52, 0.07);
-  --shadow-lg: 0 8px 32px rgba(45, 43, 52, 0.09);
-  --shadow-glow: 0 0 24px rgba(99, 102, 241, 0.08);
-  --shadow-glow-hover: 0 0 36px rgba(99, 102, 241, 0.14);
+  /* Shadows — soft, elegant dropshadows for white cards */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.1);
+  --shadow-glow-hover: 0 0 40px rgba(99, 102, 241, 0.2);
 
-  /* Glass */
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(45, 43, 52, 0.06);
+  /* Glass — transparent white */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.05);
 }
 
 /* ---------- Base Styles ---------- */
@@ -366,6 +392,7 @@ img {
 .form-textarea:hover,
 .form-select:hover {
   border-color: var(--border-hover);
+  background: var(--surface-hover);
 }
 
 .form-input:focus,
@@ -393,8 +420,15 @@ img {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 36px;
+  background-position: right 16px center;
+  padding-right: 40px;
+  background-color: var(--surface);
+}
+
+.form-select option {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 12px;
 }
 
 .form-error {
