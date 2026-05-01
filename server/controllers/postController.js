@@ -2,6 +2,7 @@ const Post = require('../models/Post');
 const Comment = require('../models/Comment');
 const fs = require('fs');
 const path = require('path');
+const User = require('../models/User');
 
 // @desc    Get all posts (with optional search)
 // @route   GET /api/posts?search=keyword
@@ -220,4 +221,35 @@ const toggleLike = async (req, res) => {
   }
 };
 
-module.exports = { getPosts, getPost, createPost, updatePost, deletePost, toggleLike };
+// @desc    Toggle save/bookmark on a post
+// @route   PUT /api/posts/:id/save
+// @access  Private
+const toggleSave = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+
+    const user = await User.findById(req.user._id);
+    const savedIndex = user.savedPosts.findIndex(
+      (id) => id.toString() === post._id.toString()
+    );
+
+    if (savedIndex === -1) {
+      user.savedPosts.push(post._id);
+    } else {
+      user.savedPosts.splice(savedIndex, 1);
+    }
+
+    await user.save();
+    res.json({ savedPosts: user.savedPosts });
+  } catch (error) {
+    if (error.kind === 'ObjectId') {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = { getPosts, getPost, createPost, updatePost, deletePost, toggleLike, toggleSave };

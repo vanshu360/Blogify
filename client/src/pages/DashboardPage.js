@@ -11,6 +11,7 @@ function DashboardPage() {
   const navigate = useNavigate();
 
   const [posts, setPosts] = useState([]);
+  const [savedPostsList, setSavedPostsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
   const [stats, setStats] = useState(null);
@@ -36,6 +37,7 @@ function DashboardPage() {
     }
     fetchMyPosts();
     fetchStats();
+    fetchSavedPosts();
   }, [user]);
 
   const fetchMyPosts = async () => {
@@ -56,6 +58,15 @@ function DashboardPage() {
       setStats(data);
     } catch (err) {
       console.error('Failed to fetch stats');
+    }
+  };
+
+  const fetchSavedPosts = async () => {
+    try {
+      const { data } = await authAPI.getSavedPosts();
+      setSavedPostsList(data);
+    } catch (err) {
+      console.error('Failed to fetch saved posts');
     }
   };
 
@@ -134,6 +145,7 @@ function DashboardPage() {
     { id: 'overview', label: '📊 Overview', icon: '📊' },
     { id: 'posts', label: '📝 My Posts', icon: '📝' },
     { id: 'drafts', label: '📄 Drafts', icon: '📄' },
+    { id: 'saved', label: '🔖 Saved', icon: '🔖' },
     { id: 'analytics', label: '📈 Analytics', icon: '📈' },
     { id: 'profile', label: '👤 Profile', icon: '👤' },
     { id: 'settings', label: '⚙️ Settings', icon: '⚙️' },
@@ -426,6 +438,80 @@ function DashboardPage() {
                           onClick={() => handleDeletePost(post._id)}
                         >
                           Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ===== SAVED POSTS TAB ===== */}
+          {activeTab === 'saved' && (
+            <div className="dashboard-posts animate-fade-in">
+              <div className="dashboard-section-header">
+                <h2>Saved Posts</h2>
+              </div>
+
+              {loading ? (
+                <div className="dashboard-posts-list">
+                  {[...Array(2)].map((_, i) => (
+                    <div key={i} className="dashboard-post-item">
+                      <div className="skeleton skeleton-text" style={{ width: '60%' }}></div>
+                      <div className="skeleton skeleton-text" style={{ width: '30%' }}></div>
+                    </div>
+                  ))}
+                </div>
+              ) : savedPostsList.length === 0 ? (
+                <div className="empty-state">
+                  <div className="empty-state-icon">🔖</div>
+                  <h3>No saved posts</h3>
+                  <p>Bookmark posts you want to read later to find them here.</p>
+                  <Link to="/" className="btn btn-primary" style={{ marginTop: '16px' }}>
+                    Browse Feed
+                  </Link>
+                </div>
+              ) : (
+                <div className="dashboard-posts-list">
+                  {savedPostsList.map((post) => (
+                    <div key={post._id} className="dashboard-post-item">
+                      <div className="dashboard-post-left">
+                        {post.image && (
+                          <div className="dashboard-post-thumb">
+                            <img src={getImageUrl(post.image)} alt="" />
+                          </div>
+                        )}
+                        <div className="dashboard-post-info">
+                          <Link to={`/post/${post._id}`} className="dashboard-post-title">
+                            {post.title}
+                          </Link>
+                          <div className="dashboard-post-meta">
+                            <span className="badge">{post.category || 'General'}</span>
+                            <span>By {post.author?.username || 'Unknown'}</span>
+                            <span>
+                              {new Date(post.createdAt).toLocaleDateString('en-US', {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                              })}
+                            </span>
+                            <span>♥ {post.likes?.length || 0}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="dashboard-post-actions">
+                        <Link to={`/post/${post._id}`} className="btn btn-sm btn-secondary">
+                          View
+                        </Link>
+                        <button
+                          className="btn btn-sm btn-danger"
+                          onClick={async () => {
+                            await postAPI.toggleSave(post._id);
+                            setSavedPostsList(savedPostsList.filter(p => p._id !== post._id));
+                          }}
+                        >
+                          Remove
                         </button>
                       </div>
                     </div>

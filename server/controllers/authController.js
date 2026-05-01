@@ -196,4 +196,19 @@ const deleteAccount = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getMe, updateProfile, getUserPosts, getStats, deleteAccount };
+// @desc    Get user's saved posts
+// @route   GET /api/auth/saved-posts
+// @access  Private
+const getSavedPosts = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).populate({
+      path: 'savedPosts',
+      populate: { path: 'author', select: 'username profilePicture' }
+    });
+    res.json(user.savedPosts);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = { register, login, getMe, updateProfile, getUserPosts, getStats, deleteAccount, getSavedPosts };

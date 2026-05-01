@@ -32,6 +32,12 @@ const userSchema = new mongoose.Schema(
       default: '',
       maxlength: [300, 'Bio cannot exceed 300 characters'],
     },
+    savedPosts: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Post',
+      },
+    ],
   },
   { timestamps: true }
 );

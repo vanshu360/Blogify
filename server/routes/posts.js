@@ -6,6 +6,7 @@ const {
   updatePost,
   deletePost,
   toggleLike,
+  toggleSave,
 } = require('../controllers/postController');
 const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
@@ -22,5 +23,6 @@ router
   .delete(protect, deletePost);
 
 router.put('/:id/like', protect, toggleLike);
+router.put('/:id/save', protect, toggleSave);
 
 module.exports = router;

@@ -53,6 +53,7 @@ export const authAPI = {
   getMyPosts: () => api.get('/auth/my-posts'),
   getStats: () => api.get('/auth/stats'),
   deleteAccount: () => api.delete('/auth/account'),
+  getSavedPosts: () => api.get('/auth/saved-posts'),
 };
 
 // Post APIs
@@ -69,6 +70,7 @@ export const postAPI = {
     }),
   deletePost: (id) => api.delete(`/posts/${id}`),
   toggleLike: (id) => api.put(`/posts/${id}/like`),
+  toggleSave: (id) => api.put(`/posts/${id}/save`),
 };
 
 // Comment APIs

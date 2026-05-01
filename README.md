@@ -17,6 +17,7 @@
 - **Full CRUD** — Create, read, update, and delete blog posts
 - **Image Uploads** — Cover images via Multer (5MB limit, auto-served)
 - **Like System** — Toggle likes with animated heart interactions
+- **Bookmarks** — Save/Bookmark posts to a dedicated reading list
 - **Comments** — Threaded comment section on every post
 - **Search** — Real-time search across titles, content, and categories
 - **Categories** — 14 built-in categories (Tech, Design, Lifestyle, etc.)
@@ -125,6 +126,7 @@ The app opens at `http://localhost:3000` and proxies API calls to `http://localh
 | POST | `/api/auth/register` | ✗   |  Register (username, email, password) → JWT + user |
 | POST | `/api/auth/login`    | ✗   | Login (email, password) → JWT + user |
 | GET | `/api/auth/me`        | ✓   | Get current user profile |
+| GET | `/api/auth/saved-posts` | ✓ | Get user's bookmarked posts |
 
 ### Posts
 
@@ -136,6 +138,7 @@ The app opens at `http://localhost:3000` and proxies API calls to `http://localh
 | PUT | `/api/posts/:id` | ✓ | Update post (owner only) |
 | DELETE | `/api/posts/:id` | ✓ | Delete post (owner only) |
 | PUT | `/api/posts/:id/like` | ✓ | Toggle like |
+| PUT | `/api/posts/:id/save` | ✓ | Toggle save/bookmark post |
 
 ### Comments
 

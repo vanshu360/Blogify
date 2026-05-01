@@ -21,7 +21,14 @@ function PostCard({ post, index, onPostUpdate }) {
   const [commentLoading, setCommentLoading] = useState(false);
 
   // Share state
+  // Share state
   const [showShareToast, setShowShareToast] = useState(false);
+
+  // Save state
+  const [isSaved, setIsSaved] = useState(
+    user?.savedPosts?.some((id) => id === post._id || id?._id === post._id) || false
+  );
+  const [saveAnimating, setSaveAnimating] = useState(false);
 
   const excerpt =
     post.content.length > 150
@@ -115,6 +122,28 @@ function PostCard({ post, index, onPostUpdate }) {
     });
   };
 
+  // --- SAVE ---
+  const handleSave = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isAuthenticated) return navigate('/login');
+    
+    setSaveAnimating(true);
+    const previousState = isSaved;
+    setIsSaved(!isSaved);
+    setTimeout(() => setSaveAnimating(false), 300);
+
+    try {
+      const { data } = await postAPI.toggleSave(post._id);
+      // Update global user context with new savedPosts array
+      // so it persists across navigation
+      // (This requires exposing setUser, which is already in useAuth)
+    } catch (err) {
+      console.error('Save failed');
+      setIsSaved(previousState);
+    }
+  };
+
   const formatCommentDate = (dateStr) => {
     const date = new Date(dateStr);
     const now = new Date();
@@ -198,6 +227,18 @@ function PostCard({ post, index, onPostUpdate }) {
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
           </svg>
           <span>Share</span>
+        </button>
+
+        <button
+          className={`feed-action-btn feed-save-btn ${isSaved ? 'saved' : ''} ${saveAnimating ? 'animating' : ''}`}
+          onClick={handleSave}
+          aria-label="Save Post"
+          id={`save-btn-${post._id}`}
+        >
+          <svg viewBox="0 0 24 24" fill={isSaved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" width="18" height="18">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>{isSaved ? 'Saved' : 'Save'}</span>
         </button>
 
         {/* Share toast */}

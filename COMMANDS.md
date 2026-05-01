@@ -8,7 +8,7 @@ This document contains all necessary commands for local development, testing, an
 ```bash
 cd server
 npm install
-npm run dev
+npm start
 ```
 *(Runs on `http://localhost:5000`)*
 
